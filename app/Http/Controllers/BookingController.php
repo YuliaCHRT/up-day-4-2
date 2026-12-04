@@ -10,7 +10,7 @@ class BookingController extends Controller
     public function create()
     {
         $rooms = Room::all();
-        return view('booking-create', compact('rooms'));
+        return view('BookingCreate', compact('rooms'));
     }
 
     public function store(Request $request)
