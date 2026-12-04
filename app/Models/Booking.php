@@ -6,7 +6,13 @@ use Illuminate\Database\Eloquent\Model;
 
 class Booking extends Model
 {
-    protected $fillable = ['user_id', 'booking_type', 'booking_date', 'booking_time'];
+    protected $fillable = [
+        'user_id',
+        'room_id',
+        'start_time',
+        'payment_method',
+        'status',
+    ];
 
     public function user()
     {
@@ -17,9 +23,10 @@ class Booking extends Model
     {
         return $this->belongsTo(Room::class);
     }
+
     public function getStatusLabel(): string
     {
-        return match($this->status) {
+        return match ($this->status) {
             'new'       => 'Новая',
             'assigned'  => 'Мероприятие назначено',
             'completed' => 'Мероприятие завершено',
